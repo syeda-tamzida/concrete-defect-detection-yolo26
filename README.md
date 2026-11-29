@@ -6,6 +6,12 @@ Code, trained model and results for the paper:
 
 A lightweight **YOLO26n** object detector (2.4M parameters, 5.2 GFLOPs) finds and classifies six kinds of concrete surface damage in photographs. It is meant for fast, low-cost inspection of civil infrastructure.
 
+![YOLO26n detections on six example photos](figures/detections_example.jpg)
+
+*The trained model (`weights/best.pt`) run on the six example photos of Figure 1, at the confidence threshold with the best validation F1 (0.39). Boxes and scores are the model's raw output. Scaling, efflorescence, crack and exposed reinforcement are found. On the spalling and rust photos the model reports exposed reinforcement and spalling instead (the bars are visible in both), and no rust-stain box. These photos are illustrative and may be part of the training data. To regenerate: `python scripts/make_detection_figure.py figures/Fig1.png weights/best.pt figures/detections_example.jpg`.*
+
+The six defect classes (Figure 1 of the paper):
+
 ![Six defect classes](figures/Fig1.png)
 
 ## Defect classes
@@ -45,7 +51,8 @@ notebooks/
 weights/best.pt                 Trained YOLO26n model (best checkpoint)
 results/                        Per-epoch metrics (results_150.csv), confusion matrices,
                                 curves and sample predictions for the 80% split run
-figures/                        Figures 1–9 of the paper
+figures/                        Figures 1–9 of the paper, and detections_example.jpg
+scripts/make_detection_figure.py  Draws the model's detections on the Figure 1 photos
 data/data.yaml                  Dataset configuration (class names, split folders)
 ```
 
